@@ -1,0 +1,271 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #172638;
+    background: #ffffff;
+    line-height: 1.6;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #ffffff;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #102b43;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #d69b3d;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #172638;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.nav-links a:hover {
+    color: #d69b3d;
+}
+
+.nav-btn, .primary-btn {
+    background: #d69b3d;
+    color: white;
+    padding: 13px 24px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    display: inline-block;
+    font-weight: bold;
+}
+
+.hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    padding: 70px 8%;
+    background:
+    linear-gradient(90deg, rgba(5,25,43,.94), rgba(5,25,43,.35)),
+    url("https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=1800")
+    center/cover;
+    color: white;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.tagline {
+    color: #d69b3d;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 54px;
+    line-height: 1.15;
+    margin-bottom: 22px;
+}
+
+.hero-content > p:not(.tagline) {
+    margin-bottom: 30px;
+    color: #e3e9ef;
+    max-width: 520px;
+}
+
+.secondary-btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border: 1px solid white;
+    color: white;
+    text-decoration: none;
+    margin-left: 10px;
+}
+
+.section {
+    padding: 85px 8%;
+}
+
+.about {
+    display: flex;
+    align-items: center;
+    gap: 55px;
+}
+
+.about-image, .about-content {
+    flex: 1;
+}
+
+.about-image img {
+    width: 100%;
+    border-radius: 5px;
+}
+
+.about-content h2, .section-heading h2,
+.contact h2 {
+    font-size: 36px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.about-content p:not(.tagline) {
+    color: #687584;
+    margin-bottom: 25px;
+}
+
+.services {
+    background: #f4f7fa;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading > p:last-child {
+    color: #718091;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.service-card {
+    background: white;
+    padding: 32px;
+    border-radius: 6px;
+    transition: .3s;
+    border-bottom: 3px solid transparent;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    border-color: #d69b3d;
+    box-shadow: 0 10px 30px rgba(0,0,0,.08);
+}
+
+.service-icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.service-card h3 {
+    margin-bottom: 12px;
+    color: #102b43;
+}
+
+.service-card p {
+    color: #718091;
+    font-size: 14px;
+}
+
+.quote-section {
+    background: #102b43;
+    color: white;
+}
+
+.quote-section .section-heading > p:last-child {
+    color: #d5dde5;
+}
+
+#quoteForm {
+    max-width: 750px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+#quoteForm input,
+#quoteForm select,
+#quoteForm textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #dce2e8;
+    border-radius: 3px;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+#quoteForm textarea {
+    grid-column: 1 / -1;
+    min-height: 110px;
+}
+
+#quoteForm button {
+    grid-column: 1 / -1;
+}
+
+.contact {
+    text-align: center;
+}
+
+.contact p:not(.tagline) {
+    color: #687584;
+    margin: 10px;
+}
+
+footer {
+    background: #091c2d;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    font-size: 13px;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .about {
+        flex-direction: column;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #quoteForm {
+        grid-template-columns: 1fr;
+    }
+
+    #quoteForm textarea,
+    #quoteForm button {
+        grid-column: auto;
+    }
+}
