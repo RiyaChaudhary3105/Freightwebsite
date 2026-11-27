@@ -1,59 +1,63 @@
-<<<<<<< HEAD
+
+// MOBILE NAVIGATION
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", function () {
+
+    navLinks.classList.toggle("active");
+
+    const isOpen = navLinks.classList.contains("active");
+
+    menuToggle.setAttribute("aria-expanded", isOpen);
+
+    menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation" : "Open navigation"
+    );
+
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+
+});
+
+
+// CLOSE MENU AFTER CLICKING A LINK
+
+document.querySelectorAll(".nav-links a").forEach(function(link) {
+
+    link.addEventListener("click", function() {
+
+        navLinks.classList.remove("active");
+
+        menuToggle.textContent = "☰";
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+    });
+
+});
+
+
+// AUTOMATIC COPYRIGHT YEAR
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+
+// QUOTE FORM - TEMPORARY DEMO
 
 const quoteForm = document.getElementById("quoteForm");
 
 quoteForm.addEventListener("submit", function(event) {
+
     event.preventDefault();
 
-    const name = document.getElementById("name").value;
-    const email = document.getElementById("email").value;
-    const origin = document.getElementById("origin").value;
-    const destination = document.getElementById("destination").value;
-    const freight = document.getElementById("freight").value;
-    const message = document.getElementById("message").value;
+    const formMessage = document.getElementById("formMessage");
 
-    const subject = encodeURIComponent("New Freight Quote Request");
+    formMessage.textContent =
+        "Thank you! Your form is ready for email integration.";
 
-    const body = encodeURIComponent(
-        "Name: " + name +
-        "\nEmail: " + email +
-        "\nOrigin: " + origin +
-        "\nDestination: " + destination +
-        "\nFreight Type: " + freight +
-        "\nDetails: " + message
-    );
+    quoteForm.reset();
 
-    window.location.href =
-        "mailto:info@yourdomain.com?subject=" +
-        subject + "&body=" + body;
 });
-=======
-
-const quoteForm = document.getElementById("quoteForm");
-
-quoteForm.addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    const name = document.getElementById("name").value;
-    const email = document.getElementById("email").value;
-    const origin = document.getElementById("origin").value;
-    const destination = document.getElementById("destination").value;
-    const freight = document.getElementById("freight").value;
-    const message = document.getElementById("message").value;
-
-    const subject = encodeURIComponent("New Freight Quote Request");
-
-    const body = encodeURIComponent(
-        "Name: " + name +
-        "\nEmail: " + email +
-        "\nOrigin: " + origin +
-        "\nDestination: " + destination +
-        "\nFreight Type: " + freight +
-        "\nDetails: " + message
-    );
-
-    window.location.href =
-        "mailto:info@yourdomain.com?subject=" +
-        subject + "&body=" + body;
-});
->>>>>>> 47b47e4e9018b5ba61f659375de3a8ef75da96e4
